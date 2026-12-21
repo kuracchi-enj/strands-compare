@@ -1,0 +1,21 @@
+[package]
+name = "strands-compare-rust"
+version = "0.1.0"
+edition = "2021"
+default-run = "strands-compare-rust"
+
+[dependencies]
+strands = "=0.1.0"
+tokio = { version = "=1.50.0", features = ["macros", "rt-multi-thread", "sync"] }
+serde_json = "=1.0.145"
+
+serde = { version = "=1.0.230", features = ["derive"], optional = true }
+lambda_runtime = { version = "=1.0.1", optional = true }
+
+[features]
+lambda = ["dep:serde", "dep:lambda_runtime"]
+
+[[bin]]
+name = "strands-compare-lambda"
+path = "src/bin/strands-compare-lambda.rs"
+required-features = ["lambda"]

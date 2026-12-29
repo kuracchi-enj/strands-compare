@@ -26,6 +26,7 @@ credentials
 # Unpublished article
 /ART.md
 /stash/ART.md
+/evals/ART.md
 
 # Published Stash benchmark data
 !/stash/results/

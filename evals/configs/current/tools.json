@@ -1,0 +1,5 @@
+{
+  "search_tickets": "チケットを検索する。serviceはpayments、login、delivery、accountのいずれかで絞り込める。statusはS1（未対応）、S2（対応中）、S3（解決済み）のいずれかで絞り込める。どちらも省略可能。",
+  "get_ticket": "チケット番号で1件の詳細を取得する。引数ticket_idにチケット番号を指定する。戻り値のstatusはS1（未対応）、S2（対応中）、S3（解決済み）のいずれか。見つからない場合はその旨を返す。",
+  "escalate": "チケット番号と理由を指定して、人の担当者への引き継ぎを受け付ける。引数ticket_idはチケット番号、reasonは引き継ぎ理由。"
+}

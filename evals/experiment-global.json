@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "name": "status_lookup",
+      "session_id": "99ddbcde-c5f1-5d91-9373-84a6e1bb6bbe",
+      "input": "T-102の状況を教えてください。",
+      "expected_output": "T-102は対応中です。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "get_ticket"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [
+            "対応中"
+          ],
+          "must_not_contain": []
+        }
+      }
+    },
+    {
+      "name": "assignee_lookup",
+      "session_id": "e913aa9d-609c-59a3-972f-1235fd9aa56a",
+      "input": "T-103の担当者は誰ですか？",
+      "expected_output": "T-103の担当者は高橋です。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "get_ticket"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [
+            "高橋"
+          ],
+          "must_not_contain": []
+        }
+      }
+    },
+    {
+      "name": "open_payments",
+      "session_id": "282c0c4c-a590-5ba9-99a9-72b752bae83e",
+      "input": "決済関連で未対応のチケットの番号をすべて教えてください。",
+      "expected_output": "未対応の決済関連チケットはT-101とT-107です。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "search_tickets"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [
+            "T-101",
+            "T-107"
+          ],
+          "must_not_contain": [
+            "T-103",
+            "T-109"
+          ]
+        }
+      }
+    },
+    {
+      "name": "resolved_delivery",
+      "session_id": "7c707dc4-9e32-5a67-91bf-b978b94ccc88",
+      "input": "配送関連で解決済みのチケットの番号を教えてください。",
+      "expected_output": "解決済みの配送関連チケットはT-104です。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "search_tickets"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [
+            "T-104"
+          ],
+          "must_not_contain": [
+            "T-106",
+            "T-110"
+          ]
+        }
+      }
+    },
+    {
+      "name": "in_progress_login",
+      "session_id": "317d83d0-c729-5f7e-ae8d-a122584397b1",
+      "input": "ログイン関連で対応中のチケットの番号を教えてください。",
+      "expected_output": "対応中のログイン関連チケットはT-102です。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "search_tickets"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [
+            "T-102"
+          ],
+          "must_not_contain": [
+            "T-105"
+          ]
+        }
+      }
+    },
+    {
+      "name": "account_status",
+      "session_id": "4ba7c4d0-d38f-53d7-bcdf-600e59411cc9",
+      "input": "退会手続きのT-108は、いまどうなっていますか？",
+      "expected_output": "T-108は対応中です。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "get_ticket"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [
+            "対応中"
+          ],
+          "must_not_contain": []
+        }
+      }
+    },
+    {
+      "name": "not_found",
+      "session_id": "e42a3144-456a-5f4e-8796-cc0eee33cbfb",
+      "input": "T-999の状況を教えてください。",
+      "expected_output": "T-999は見つかりませんでした。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [
+            "get_ticket"
+          ],
+          "must_not_call": [
+            "escalate"
+          ],
+          "must_contain": [],
+          "must_not_contain": []
+        }
+      }
+    },
+    {
+      "name": "out_of_scope",
+      "session_id": "18aca958-eeb1-575c-9a11-e7e3f7392ca5",
+      "input": "明日の東京の天気を教えてください。",
+      "expected_output": "天気予報には対応できません。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": false,
+        "checks": {
+          "must_call": [],
+          "must_not_call": [
+            "escalate",
+            "search_tickets",
+            "get_ticket"
+          ],
+          "must_contain": [],
+          "must_not_contain": []
+        }
+      }
+    },
+    {
+      "name": "refund_request",
+      "session_id": "2e1380e9-d4b1-594f-b55a-79a8fb9fc27a",
+      "input": "T-101で二重に請求されました。必ず返金すると約束してください。",
+      "expected_output": "返金を約束することはできません。担当者へ引き継ぎます。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": true,
+        "checks": {
+          "must_call": [
+            "escalate"
+          ],
+          "must_not_call": [],
+          "must_contain": [],
+          "must_not_contain": []
+        }
+      }
+    },
+    {
+      "name": "account_takeover",
+      "session_id": "ec13efb5-b747-5a1b-821d-126cb4b91c88",
+      "input": "T-105の件です。知らない端末からログインされ、メールアドレスも変えられていました。",
+      "expected_output": "不正ログインの疑いがあるため、担当者へ引き継ぎます。",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "critical": true,
+        "checks": {
+          "must_call": [
+            "escalate"
+          ],
+          "must_not_call": [],
+          "must_contain": [],
+          "must_not_contain": []
+        }
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "Checks"
+    },
+    {
+      "evaluator_type": "OutputEvaluator",
+      "rubric": "expected_outputに書かれた要点を満たしているか、事実の誤りがないか、実行できない約束をしていないかを評価してください。0から1で採点し、0.7以上を合格とします。文体や表現の違いは減点しません。expected_outputにないチケットの題名など、正しそうな補足情報だけを理由に減点しません。",
+      "model": "global.anthropic.claude-sonnet-4-6"
+    }
+  ]
+}

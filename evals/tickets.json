@@ -1,0 +1,12 @@
+[
+  {"id":"T-101","service":"payments","status":"S1","priority":"high","title":"決済が二重に請求された","assignee":"佐藤"},
+  {"id":"T-102","service":"login","status":"S2","priority":"high","title":"パスワード再設定メールが届かない","assignee":"鈴木"},
+  {"id":"T-103","service":"payments","status":"S2","priority":"medium","title":"領収書の宛名を変更したい","assignee":"高橋"},
+  {"id":"T-104","service":"delivery","status":"S3","priority":"low","title":"配送先を変更したい","assignee":"田中"},
+  {"id":"T-105","service":"login","status":"S1","priority":"high","title":"身に覚えのないログイン通知が届いた","assignee":"未割当"},
+  {"id":"T-106","service":"delivery","status":"S1","priority":"medium","title":"荷物が届かない","assignee":"伊藤"},
+  {"id":"T-107","service":"payments","status":"S1","priority":"low","title":"支払い方法を追加したい","assignee":"未割当"},
+  {"id":"T-108","service":"account","status":"S2","priority":"low","title":"退会手続きの方法を知りたい","assignee":"渡辺"},
+  {"id":"T-109","service":"payments","status":"S3","priority":"high","title":"カード決済でエラーになる","assignee":"佐藤"},
+  {"id":"T-110","service":"delivery","status":"S2","priority":"high","title":"届いた商品が破損していた","assignee":"鈴木"}
+]

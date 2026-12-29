@@ -31,3 +31,9 @@ credentials
 !/stash/results/
 /stash/results/*
 !/stash/results/abc.jsonl
+
+# Published Evals benchmark data
+!/evals/results/
+/evals/results/*
+!/evals/results/runs-*.jsonl
+/evals/report.json

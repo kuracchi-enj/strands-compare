@@ -22,3 +22,12 @@ credentials
 *.pfx
 .npmrc
 .DS_Store
+
+# Unpublished article
+/ART.md
+/stash/ART.md
+
+# Published Stash benchmark data
+!/stash/results/
+/stash/results/*
+!/stash/results/compare.jsonl

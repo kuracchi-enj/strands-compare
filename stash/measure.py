@@ -1,12 +1,18 @@
 """Measure serialized Bedrock requests and usage without retaining request content."""
 import json
 import threading
+import time
 
 from strands.models.bedrock import BedrockModel
 
 
 def _json_bytes(value):
     return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+# The account allows 10 requests per minute for each inference profile.
+REQUEST_INTERVAL = 6.3
+_next_request = 0.0
 
 
 class MeteredBedrockModel(BedrockModel):
@@ -18,6 +24,11 @@ class MeteredBedrockModel(BedrockModel):
         self.client.meta.events.register(
             "before-call.bedrock-runtime.ConverseStream", self._meter_request
         )
+
+    @property
+    def completed(self):
+        """Calls that returned usage. Throttled attempts are not billed and return none."""
+        return [call for call in self.calls if "usage" in call]
 
     def _meter_request(self, params, model, **kwargs):
         # The body here is the SDK-serialized JSON payload, before signing.
@@ -46,6 +57,9 @@ class MeteredBedrockModel(BedrockModel):
         self._meter_local.record = record
 
     def _stream(self, callback, *args, **kwargs):
+        global _next_request
+        time.sleep(max(0, _next_request - time.monotonic()))
+        _next_request = time.monotonic() + REQUEST_INTERVAL
         self._meter_local.record = None
 
         def measured_callback(event=None):
@@ -53,6 +67,10 @@ class MeteredBedrockModel(BedrockModel):
                 record = getattr(self._meter_local, "record", None)
                 if record is not None and "usage" in event["metadata"]:
                     record["usage"] = dict(event["metadata"]["usage"])
+            if isinstance(event, dict) and "messageStop" in event:
+                record = getattr(self._meter_local, "record", None)
+                if record is not None:
+                    record["stop_reason"] = event["messageStop"]["stopReason"]
             return callback(event)
 
         return super()._stream(measured_callback, *args, **kwargs)

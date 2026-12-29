@@ -1,5 +1,6 @@
 """Local MCP source with 2,000 synthetic tickets. No network or credentials."""
 import json
+import random
 import sys
 
 tool = {
@@ -10,14 +11,16 @@ tool = {
 
 
 def tickets():
-    return [
-        {
-            "id": f"INC-{i:04d}",
-            "service": "payments" if i % 400 == 0 else "catalog",
-            "message": f"Request timed out during deployment {i}",
-        }
-        for i in range(1, 2001)
-    ]
+    rng = random.Random(20261229)
+    services = ["catalog", "search", "shipping", "auth", "notifications"]
+    causes = ["Connection pool exhausted", "TLS handshake failed", "Disk quota exceeded",
+              "Upstream returned 503", "Deadlock detected", "Request timed out"]
+    regions = ["tokyo", "osaka", "oregon", "ireland"]
+    payments = {437, 812, 1090, 1533, 1941}
+    return [{"id": f"INC-{i:04d}",
+             "service": "payments" if i in payments else rng.choice(services),
+             "message": f"{rng.choice(causes)} on host-{rng.randrange(16**4):04x} in {rng.choice(regions)}"}
+            for i in range(1, 2001)]
 
 
 def handle(request):

@@ -55,7 +55,7 @@ stash note save study --topic "payments incidents" <<'EOF'
 The payments service had five timeouts in the synthetic ticket list.
 
 ## Key facts
-- INC-0400, INC-0800, INC-1200, INC-1600 and INC-2000 belong to payments.
+- INC-0437, INC-0812, INC-1090, INC-1533 and INC-1941 belong to payments.
 EOF
 
 stash delete study --yes

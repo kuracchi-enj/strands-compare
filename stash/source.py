@@ -26,7 +26,6 @@ def mount(stash_executable: str):
         config = root / "stash.toml"
         config.write_text(
             f"version = 1\nmount_point = {json.dumps(str(mount_path))}\n"
-            "\n[extraction]\nenabled = true\n"
             "\n[sources.tickets]\nkind = \"mcp\"\n"
             'description = "Synthetic incident tickets"\n'
             f"command = {json.dumps(sys.executable)}\n"

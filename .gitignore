@@ -30,4 +30,4 @@ credentials
 # Published Stash benchmark data
 !/stash/results/
 /stash/results/*
-!/stash/results/compare.jsonl
+!/stash/results/abc.jsonl

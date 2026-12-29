@@ -32,3 +32,5 @@ python gate.py report.json --rule two_stage
 ```
 
 別の設定を評価するには、`EVALS_CONFIG=critical_only`のように`configs/`のディレクトリ名を指定します。計測は`measure.py`、集計は`python summarize.py results/runs-*.jsonl`です。Bedrockの料金がかかります。
+
+CIの動作確認には、`.github/workflows/evals.yml`を使います。
